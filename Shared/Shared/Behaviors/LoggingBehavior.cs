@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging;
 using System.Diagnostics;
 namespace Shared.Behaviors
 {
@@ -9,7 +9,14 @@ namespace Shared.Behaviors
     {
         public async Task<TResponse> Handle(TRequest request, RequestHandlerDelegate<TResponse> next, CancellationToken cancellationToken)
         {
-            logger.LogInformation("[Start]Handling {RequestName} - {ResponseName} with request: {@Request}", typeof(TRequest).Name, typeof(TResponse).Name, request);
+            if (typeof(TRequest).Name.Contains("Login", StringComparison.OrdinalIgnoreCase) || typeof(TRequest).Name.Contains("Register", StringComparison.OrdinalIgnoreCase) || typeof(TRequest).Name.Contains("Password", StringComparison.OrdinalIgnoreCase))
+            {
+                logger.LogInformation("[Start]Handling {RequestName} - {ResponseName} [Request data redacted for security]", typeof(TRequest).Name, typeof(TResponse).Name);
+            }
+            else
+            {
+                logger.LogInformation("[Start]Handling {RequestName} - {ResponseName} with request: {@Request}", typeof(TRequest).Name, typeof(TResponse).Name, request);
+            }
 
             var timer = Stopwatch.StartNew();
 
@@ -20,7 +27,14 @@ namespace Shared.Behaviors
                 logger.LogWarning("Handling {RequestName} - {ResponseName} took {TimeTaken} ms", typeof(TRequest).Name, typeof(TResponse).Name, timeTaken);
 
             logger.LogWarning("Handling {RequestName} - {ResponseName} took {TimeTaken} ms", typeof(TRequest).Name, typeof(TResponse).Name, timeTaken);
-            logger.LogInformation("[End]Handled {RequestName} - {ResponseName} with request: {@Request}", typeof(TRequest).Name, typeof(TResponse).Name, request);
+            if (typeof(TRequest).Name.Contains("Login", StringComparison.OrdinalIgnoreCase) || typeof(TRequest).Name.Contains("Register", StringComparison.OrdinalIgnoreCase) || typeof(TRequest).Name.Contains("Password", StringComparison.OrdinalIgnoreCase))
+            {
+                logger.LogInformation("[End]Handled {RequestName} - {ResponseName} [Request data redacted for security]", typeof(TRequest).Name, typeof(TResponse).Name);
+            }
+            else
+            {
+                logger.LogInformation("[End]Handled {RequestName} - {ResponseName} with request: {@Request}", typeof(TRequest).Name, typeof(TResponse).Name, request);
+            }
 
             return response;
         }

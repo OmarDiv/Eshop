@@ -11,7 +11,10 @@ services:
       image: rabbitmq:management    
 
   identity:
-      image: quay.io/keycloak/keycloak:latest
-      
+      image: quay.io/keycloak/keycloak:26.8.0
+      depends_on:
+        eshopdb:
+          condition: service_healthy
+
 volumes:
     postgresql_eshopdb:

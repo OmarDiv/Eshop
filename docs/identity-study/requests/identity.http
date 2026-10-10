@@ -1,0 +1,38 @@
+# طلبات تجريبية — Identity (بدون أسرار حقيقية)
+@host = http://localhost:5137
+@kc = http://localhost:9090
+
+### اكتشاف OIDC
+GET {{kc}}/realms/eshop/.well-known/openid-configuration
+
+### تسجيل — غيّر الإيميل والباسwoord
+POST {{host}}/identity/register
+Content-Type: application/json
+
+{
+  "email": "customer@example.com",
+  "password": "<باسwoord-قوي>",
+  "firstName": "Test",
+  "lastName": "User",
+  "country": "EG",
+  "city": "Cairo",
+  "street": "1",
+  "zipCode": "11511"
+}
+
+### دخول
+POST {{host}}/identity/login
+Content-Type: application/json
+
+{
+  "email": "admin@eshop.com",
+  "password": "<ESHOP_DEV_ADMIN_PASSWORD>"
+}
+
+### بروفايلي — حط access_token
+GET {{host}}/identity/me
+Authorization: Bearer {{access_token}}
+
+### منتجات
+GET {{host}}/products?pageNumber=1&pageSize=10
+Authorization: Bearer {{access_token}}

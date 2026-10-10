@@ -11,6 +11,11 @@ services:
           -  "5432:5432"  
     volumes:
             - postgresql_eshopdb:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d EshopDb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
 
   distributedcache:
@@ -19,19 +24,28 @@ services:
     ports:
           - "6379:6379"
   identity:
-    container_name:  identity
+    container_name: identity
     environment:
-          KEYCLOAK_ADMIN: admin
-          KEYCLOAK_ADMIN_PASSWORD: admin
-          KC_DB: postgres
-          KC_DB_URL: jdbc:postgresql://eshopdb/EshopDb?currentSchema=identity
-          KC_DB_USERNAME: postgres
-          KC_DB_PASSWORD: postgres
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_BOOTSTRAP_ADMIN_PASSWORD:-admin}
+      KEYCLOAK_ADMIN_CLIENT_SECRET: ${KEYCLOAK_ADMIN_CLIENT_SECRET:?set it in .env}
+      ESHOP_DEV_ADMIN_PASSWORD: ${ESHOP_DEV_ADMIN_PASSWORD:-P@ssw0rd123}
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://eshopdb:5432/EshopDb
+      KC_DB_USERNAME: postgres
+      KC_DB_PASSWORD: postgres
+      KC_DB_SCHEMA: keycloak
+      KC_HEALTH_ENABLED: "true"
+      KC_METRICS_ENABLED: "true"
     restart: always
     ports:
-            - "9090:8080"
+      - "9090:8080"
+      - "9000:9000"
     command:
-            - start-dev
+      - start-dev
+      - --import-realm
+    volumes:
+      - ./Modules/Identity/realm-export.json:/opt/keycloak/data/import/realm-export.json:ro
 
   seq: 
     container_name: seq
