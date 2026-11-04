@@ -1,4 +1,4 @@
-﻿namespace Catalog.Products.Feature.CreateProduct
+namespace Catalog.Products.Feature.CreateProduct
 {
     public record CreateProductRequest(ProductDto Product);
     public record CreateProductResponse(Guid ProductId);
@@ -16,7 +16,8 @@
             .WithName("CreateProduct")
             .Produces<CreateProductResponse>(StatusCodes.Status201Created)
             .ProducesProblem(StatusCodes.Status400BadRequest)
-            .WithDescription("Creates a new product in the catalog.");
+            .WithDescription("Creates a new product in the catalog.")
+        .RequireAuthorization();
         }
     }
 }

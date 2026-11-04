@@ -1,4 +1,4 @@
-﻿namespace Catalog.Products.Feature.UpdateProduct
+namespace Catalog.Products.Feature.UpdateProduct
 {
     public record UpdatePorductRequest(ProductDto Product);
     public record UpdateProductResponse(bool IsSuccess);
@@ -17,7 +17,8 @@
             .Produces<UpdateProductResponse>(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status400BadRequest)
             .WithSummary("Update a product")
-            .WithDescription("Update a product");
+            .WithDescription("Update a product")
+            .RequireAuthorization();
         }
     }
 }

@@ -1,0 +1,22 @@
+@page
+@model Eshop.Auth.Pages.Account.ConfirmEmailModel
+@{
+    ViewData["Title"] = "Confirm Email";
+}
+
+<div class="auth-card">
+    @if (Model.StatusMessage is not null)
+    {
+        <h1>Email Confirmed</h1>
+        <div class="alert alert-success">@Model.StatusMessage</div>
+    }
+    else
+    {
+        <h1>Error</h1>
+        <div class="alert alert-danger">Error confirming your email.</div>
+    }
+
+    <div class="auth-links" style="margin-top:1rem;">
+        <a asp-page="./Login">Sign In</a>
+    </div>
+</div>

@@ -1,4 +1,4 @@
-﻿namespace Basket.Basket.Feature.AddItemToBasket
+namespace Basket.Basket.Feature.AddItemToBasket
 {
     public record AddItemToBasketRequest(ShoppingCartItemDto ShoppingCartItem);
     public record AddItemToBasketResponse(Guid Id);
@@ -17,7 +17,8 @@
             .Produces<AddItemToBasketResponse>(StatusCodes.Status201Created)
             .ProducesProblem(StatusCodes.Status400BadRequest)
             .WithSummary("Adds an item to a basket.")
-            .WithDescription("Adds an item to a basket.");
+            .WithDescription("Adds an item to a basket.")
+            .RequireAuthorization();
         }
     }
 }

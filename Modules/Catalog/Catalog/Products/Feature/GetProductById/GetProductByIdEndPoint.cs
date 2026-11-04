@@ -15,7 +15,9 @@
              .Produces<GetProductByIdResponse>(StatusCodes.Status200OK)
              .ProducesProblem(StatusCodes.Status400BadRequest)
              .WithSummary("Get a product by its ID.")
-             .WithDescription("Get a product by its ID.");
+             .WithDescription("Get a product by its ID.")
+             .RequireAuthorization()
+             ;
         }
     }
 }

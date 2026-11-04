@@ -1,4 +1,4 @@
-﻿public record DeleteProductResponse(bool IsSuccess);
+public record DeleteProductResponse(bool IsSuccess);
 
 namespace Catalog.Products.Feature.DeleteProduct
 {
@@ -16,7 +16,8 @@ namespace Catalog.Products.Feature.DeleteProduct
             .WithDescription("Delete a product by its ID")
             .Produces<DeleteProductResponse>(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status400BadRequest)
-            .WithSummary("Delete a product by its ID");
+            .WithSummary("Delete a product by its ID")
+            .RequireAuthorization();
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿namespace Basket.Basket.Feature.RemoveItemFromBasket
+namespace Basket.Basket.Feature.RemoveItemFromBasket
 {
     public record RemoveItemFromBasketResponse(Guid Id);
     public class RemoveItemFromBasketEndPoint : ICarterModule
@@ -15,7 +15,8 @@
             .WithName("RemoveItemFromBasket")
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status400BadRequest)
-            .WithDescription("Removes an item from the authenticated user's basket.");
+            .WithDescription("Removes an item from the authenticated user's basket.")
+            .RequireAuthorization();
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿namespace Basket.Basket.Feature.DeleteBasket
+namespace Basket.Basket.Feature.DeleteBasket
 {
     public record DeleteBasketResponse(bool Success);
     public class DeleteBasketEndPoint : ICarterModule
@@ -16,7 +16,8 @@
             .Produces<DeleteBasketResponse>(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status400BadRequest)
             .WithSummary("Deletes a basket by User Name.")
-            .WithDescription("Deletes a basket by User Name.");
+            .WithDescription("Deletes a basket by User Name.")
+            .RequireAuthorization();
         }
     }
 }

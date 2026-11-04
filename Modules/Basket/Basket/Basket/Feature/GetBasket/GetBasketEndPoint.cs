@@ -1,4 +1,4 @@
-﻿
+
 namespace Basket.Basket.Feature.GetBasket
 {
     public record GetBaskeResponse(ShoppingCartDto ShoppingCart);
@@ -16,7 +16,8 @@ namespace Basket.Basket.Feature.GetBasket
              .WithName("GetBasket")
              .Produces<GetBaskeResponse>(StatusCodes.Status200OK)
              .ProducesProblem(StatusCodes.Status400BadRequest)
-             .WithDescription("Get basket by user name");
+             .WithDescription("Get basket by user name")
+             .RequireAuthorization();
         }
     }
 }

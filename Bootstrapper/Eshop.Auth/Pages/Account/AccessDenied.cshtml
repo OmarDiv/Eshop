@@ -1,0 +1,14 @@
+@page
+@{
+    ViewData["Title"] = "Access Denied";
+}
+
+<div class="auth-card">
+    <h1>Access Denied</h1>
+    <p style="text-align:center;color:var(--text-muted);margin-bottom:1.5rem;">
+        You do not have permission to access this resource.
+    </p>
+    <div class="auth-links">
+        <a asp-page="./Login" class="btn btn-primary" style="display:inline-block;width:auto;padding:0.5rem 2rem;">Sign In</a>
+    </div>
+</div>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - EShop Auth</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header>
+        <nav class="auth-nav" style="display:flex;justify-content:space-between;align-items:center;">
+            <a href="/" class="brand">🛒 EShop</a>
+            <div style="font-size:0.875rem;">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <span style="margin-right:1rem;color:var(--text-muted);">👤 @User.Identity.Name</span>
+                    <form method="post" asp-page="/Account/Logout" style="display:inline;">
+                        <button type="submit" style="background:none;border:none;color:var(--danger);cursor:pointer;font-weight:600;font-size:0.875rem;">Sign Out</button>
+                    </form>
+                }
+                else
+                {
+                    <a asp-page="/Account/Login" style="margin-right:1rem;color:var(--primary);text-decoration:none;font-weight:500;">Sign In</a>
+                    <a asp-page="/Account/Register" style="color:var(--text);text-decoration:none;font-weight:500;">Register</a>
+                }
+            </div>
+        </nav>
+    </header>
+
+    <main class="auth-container">
+        @RenderBody()
+    </main>
+
+    <footer class="auth-footer">
+        <p>&copy; @DateTime.UtcNow.Year EShop — Authorization Server</p>
+    </footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

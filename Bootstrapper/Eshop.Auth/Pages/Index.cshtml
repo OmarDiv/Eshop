@@ -1,0 +1,33 @@
+@page
+@{
+    ViewData["Title"] = "EShop Authorization Server";
+}
+
+<div class="auth-card">
+    <h1>🛒 EShop Auth</h1>
+    <p style="text-align:center;color:var(--text-muted);margin:1rem 0;font-size:0.95rem;">
+        OpenID Connect Authorization Server
+    </p>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div class="alert alert-success" style="text-align:center;">
+            <strong>✅ You are signed in!</strong><br />
+            <span style="font-size:0.9rem;">@User.Identity.Name</span>
+        </div>
+
+        <div class="auth-links" style="display:flex;flex-direction:column;gap:0.75rem;margin-top:1.5rem;">
+            <a asp-page="/Account/Manage/ChangePassword" class="btn btn-dark">Change Password</a>
+            <form method="post" asp-page="/Account/Logout">
+                <button type="submit" class="btn btn-danger">Sign Out</button>
+            </form>
+        </div>
+    }
+    else
+    {
+        <div class="auth-links" style="display:flex;flex-direction:column;gap:0.75rem;">
+            <a asp-page="/Account/Login" class="btn btn-primary">Sign In</a>
+            <a asp-page="/Account/Register" class="btn btn-secondary">Create Account</a>
+        </div>
+    }
+</div>
